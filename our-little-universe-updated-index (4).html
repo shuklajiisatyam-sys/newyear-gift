@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170b1c"><meta name="description" content="A little universe made with love by Satyam, for Madam ji.">
+<title>Our Little Universe ❤️</title>
+<style>
+:root{--bg:#100914;--panel:#211326;--pink:#ff83b7;--gold:#f7d59a;--text:#fff6fb;--muted:#cdbbc9}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#49213e 0,#1b1021 38%,#0c0810 100%);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh}button{font:600 14px system-ui;cursor:pointer;border:0;border-radius:999px;padding:14px 22px;color:#28101f;background:linear-gradient(135deg,#ffd6e7,#ff83b7);box-shadow:0 8px 30px #ff83b733}button.secondary{background:#ffffff12;color:var(--text);border:1px solid #ffffff30;box-shadow:none}.wrap{width:min(920px,92vw);margin:auto;padding:26px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:12px system-ui;letter-spacing:.14em;text-transform:uppercase}.screen{display:none;min-height:78vh;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:22px;animation:rise .8s ease}.screen.active{display:flex}.eyebrow{font:11px system-ui;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,8vw,76px);line-height:1.02;margin:0;font-weight:500}h2{font-size:clamp(28px,5vw,46px);font-weight:500;margin:0}p{font-size:clamp(16px,2.5vw,20px);line-height:1.7;color:#f0dfe9;max-width:660px;margin:0 auto}.heart{font-size:48px;filter:drop-shadow(0 0 22px #ff6cae);animation:pulse 1.5s infinite}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}.letter,.gift,.final-card{background:linear-gradient(145deg,#3a1e38,#1b1023);border:1px solid #ffffff24;border-radius:26px;padding:28px;box-shadow:0 20px 70px #0008;max-width:700px;width:100%}.letter{background:linear-gradient(145deg,#fff0f6,#e8c6d5);color:#48233b}.letter p{color:#48233b}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px;width:100%;max-width:780px}.photo{background:#fff;padding:8px 8px 28px;transform:rotate(var(--r));box-shadow:0 12px 30px #0008;color:#42243b}.photo img{width:100%;height:190px;object-fit:cover;display:block}.photo small{display:block;padding-top:8px;font:12px system-ui}.gift-emoji{font-size:clamp(90px,18vw,150px);filter:drop-shadow(0 0 35px #ff9fc9);animation:float 3s ease-in-out infinite}.gift h2{color:#ffe0ef}.gift p{font-size:17px}.ring{font-size:110px;color:#f7d59a;text-shadow:0 0 25px #ffdb83}.pair{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.pair img{width:min(34vw,190px);height:230px;object-fit:cover;border-radius:18px;border:2px solid #ffffff40}.fireworks{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffd8a8;box-shadow:0 0 16px 5px #ff8dbb;animation:burst 2.6s ease-out infinite;left:var(--x);top:var(--y);animation-delay:var(--d)}.progress{height:3px;background:#ffffff20;border-radius:9px;overflow:hidden;margin-top:18px}.progress span{display:block;height:100%;width:0;background:var(--pink);transition:width .4s}.tiny{font:12px system-ui;color:var(--muted)}.audio-status{font:12px system-ui;color:#e7bfd4;min-height:18px}.sound-toggle{padding:9px 13px;font-size:11px;letter-spacing:.03em;white-space:nowrap}.sound-toggle[aria-pressed="false"]{opacity:.7}.top{gap:10px}.top span:first-child{white-space:nowrap}@keyframes pulse{50%{transform:scale(1.13)}}@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes burst{0%{transform:scale(.2);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}@media(max-width:520px){.wrap{padding-top:18px}.screen{min-height:76vh}.photo img{height:155px}.letter,.gift,.final-card{padding:22px}}
+</style></head>
+<body><div class="fireworks" id="fireworks"></div><main class="wrap"><div class="top"><span>Our Little Universe</span><span>For Madam ji ❤️</span><button class="sound-toggle secondary" id="soundToggle" type="button" onclick="toggleSound()" aria-pressed="true">♫ Music on</button></div><div class="progress"><span id="bar"></span></div>
+<section class="screen active" data-scene="0"><div class="eyebrow">A little surprise is waiting</div><div class="heart">♥</div><h1>Wait, Madam ji...</h1><p>This is not just another New Year wish. Someone made a tiny universe, just for you.</p><div class="actions"><button onclick="go(1)">Unlock my surprise ❤️</button></div><div class="tiny">Sound begins after you unlock the story.</div></section>
+<section class="screen" data-scene="1"><div class="eyebrow">Chapter 01 · A letter for you</div><h2>To my favourite person...</h2><div class="letter"><p>“Meri pyaari Madam ji, kuch baatein messages mein nahi samajh aati. Isliye socha, is baar tumhare liye ek chhoti si duniya bana doon — jahan har page par ek yaad, ek smile aur meri taraf se thoda sa pyaar ho.”</p></div><p>Take your time. This little journey is yours.</p><div class="audio-status" id="audioStatus"></div><button onclick="go(2)">Open our memory vault →</button></section>
+<section class="screen" data-scene="2"><div class="eyebrow">Chapter 02 · The memory vault</div><h2>Little moments, lovely memories</h2><p>Some moments become memories. Some people become a favourite part of our everyday.</p><div class="photos"><div class="photo" style="--r:-3deg"><img src="assets/photos/rupa-01.webp" alt="Rupa"><small>A smile to remember ♡</small></div><div class="photo" style="--r:2deg"><img src="assets/photos/rupa-02.webp" alt="Rupa"><small>Just being you</small></div><div class="photo" style="--r:-2deg"><img src="assets/photos/rupa-03.webp" alt="Rupa"><small>One for the heart</small></div><div class="photo" style="--r:3deg"><img src="assets/photos/rupa-04.webp" alt="Rupa"><small>Beautiful little moments</small></div><div class="photo" style="--r:-1deg"><img src="assets/photos/rupa-05.webp" alt="Rupa"><small>My favourite smile</small></div></div><p class="tiny">A few photographs, and so many feelings.</p><button onclick="go(3)">There is more for you →</button></section>
+<section class="screen" data-scene="3"><div class="eyebrow">Chapter 03 · First little surprise</div><div class="gift"><div class="gift-emoji">🐼</div><h2>A tiny panda hug!</h2><p>Jab bhi ise dekho, meri taraf se ek warm sa hug samajh lena. Aur haan, smile karna mat bhoolna, Madam ji.</p></div><button onclick="go(4)">Find the next surprise →</button></section>
+<section class="screen" data-scene="4"><div class="eyebrow">Chapter 04 · Surprise number two</div><div class="gift"><div class="gift-emoji">📱</div><h2>Stay connected</h2><p>Dooriyan apni jagah, lekin tumhari random baatein, hasi aur complaints mere din ko special bana deti hain.</p></div><button onclick="go(5)">One more little surprise →</button></section>
+<section class="screen" data-scene="5"><div class="eyebrow">Chapter 05 · A little promise</div><div class="gift"><div class="ring">♢</div><h2>Something precious</h2><p>Har khoobsurat rishte ko ek naam dena zaroori nahi. Respect, care aur apnapan bana rahe — bas yehi wish hai.</p></div><button onclick="go(6)">A few words from my heart →</button></section>
+<section class="screen" data-scene="6"><div class="eyebrow">Chapter 06 · From my heart</div><h2>Some feelings are hard to type...</h2><p>Isliye ab meri awaaz mein suno. No hurry. Just a little moment for us.</p><div class="actions"><button onclick="playVoice(5)">Play my voice ❤️</button><button class="secondary" onclick="go(7)">Continue</button></div><div class="audio-status" id="status6"></div></section>
+<section class="screen" data-scene="7"><div class="eyebrow">Chapter 07 · A virtual hug</div><div class="pair"><img src="assets/photos/satyam-02.webp" alt="Satyam"><div class="heart">♥</div><img src="assets/photos/rupa-01.webp" alt="Rupa"></div><h2>Across every mile...</h2><p>Kaash abhi ek warm sa hug de pata. Filhaal, ye meri taraf se tumhare liye ek virtual hug. 🤗</p><button onclick="playVoice(6)">Send a hug 🫂</button><div class="audio-status" id="status7"></div><button class="secondary" onclick="go(8)">Continue to 2027 →</button></section>
+<section class="screen" data-scene="8"><div class="eyebrow">Chapter 08 · A new beginning</div><h1>Goodbye 2026</h1><h2 style="color:var(--gold)">Hello, 2027! 🎆</h2><p>May this year bring you courage, happiness, beautiful memories and countless reasons to smile.</p><button onclick="playVoice(7);celebrate()">Start our New Year celebration 🎆</button><div class="audio-status" id="status8"></div><button class="secondary" onclick="go(9)">Continue →</button></section>
+<section class="screen" data-scene="9"><div class="eyebrow">One last thing...</div><div class="heart">♥</div><h2>Wait... Madam ji, there's one more little surprise for you.</h2><p>Whenever you're ready, open this last little moment.</p><button onclick="go(10);playVoice(8);celebrate()">Reveal the final surprise ❤️</button></section>
+<section class="screen" data-scene="10"><div class="eyebrow">The last unexpected surprise</div><div class="final-card"><div class="heart">♥</div><h1>And this is how our 2027 begins...</h1><p>Made with love, by Satyam.</p><h2 style="color:var(--pink)">Madam ji ❤️</h2></div><p>One more year. One more chapter. Keep smiling.</p><button class="secondary" onclick="restart()">Replay our little universe ↻</button></section>
+<audio id="voice" preload="metadata"></audio><audio id="loveMusic" src="assets/audio/love-mashup-background.mp3" preload="metadata" loop></audio><div class="tiny" style="text-align:center;margin-top:12px">A little universe, made with love · Satyam ❤️</div></main>
+<script>
+const voiceFiles={1:'assets/audio/voice-01-welcome.m4a',2:'assets/audio/voice-02-panda.m4a',3:'assets/audio/voice-03-phone.m4a',4:'assets/audio/voice-04-ring.m4a',5:'assets/audio/voice-05-heart.mp3',6:'assets/audio/voice-06-hug.m4a',7:'assets/audio/voice-07-newyear.m4a',8:'assets/audio/voice-08-secret-ending.mp3'};
+const sceneVoice={1:1,3:2,4:3,5:4};
+const musicVoices=new Set([1,2,3,4,6,7]); // Background tune only for the requested voice recordings.
+let current=0, soundEnabled=true, fadeTimer=null;
+const audio=document.getElementById('voice');
+const loveMusic=document.getElementById('loveMusic');
+const soundToggle=document.getElementById('soundToggle');
+
+function fadeMusic(target, pauseAfter=false){
+  if(fadeTimer) clearInterval(fadeTimer);
+  const start=loveMusic.volume, steps=12, delta=(target-start)/steps;
+  let step=0;
+  fadeTimer=setInterval(()=>{
+    step++;
+    loveMusic.volume=Math.max(0,Math.min(0.20,start+delta*step));
+    if(step>=steps){
+      clearInterval(fadeTimer); fadeTimer=null;
+      loveMusic.volume=target;
+      if(pauseAfter && target===0) loveMusic.pause();
+    }
+  },35);
+}
+function startLoveMusic(){
+  if(!soundEnabled) return;
+  loveMusic.volume=0;
+  loveMusic.play().then(()=>fadeMusic(0.20)).catch(()=>{});
+}
+function stopLoveMusic(){
+  if(loveMusic.paused) return;
+  fadeMusic(0,true);
+}
+function toggleSound(){
+  soundEnabled=!soundEnabled;
+  soundToggle.textContent=soundEnabled?'♫ Music on':'♫ Music off';
+  soundToggle.setAttribute('aria-pressed',String(soundEnabled));
+  if(!soundEnabled){stopLoveMusic();}
+  else if(!audio.paused && musicVoices.has(Number(audio.dataset.voiceNumber))) startLoveMusic();
+}
+function go(n){
+  audio.pause();
+  stopLoveMusic();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',Number(s.dataset.scene)===n));
+  current=n;
+  document.getElementById('bar').style.width=(n/10*100)+'%';
+  if(sceneVoice[n]) playVoice(sceneVoice[n]);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function playVoice(n){
+  audio.pause();
+  stopLoveMusic();
+  audio.dataset.voiceNumber=String(n);
+  audio.src=voiceFiles[n];
+  audio.currentTime=0;
+  if(musicVoices.has(n)) startLoveMusic();
+  audio.play().catch(()=>{
+    const el=document.getElementById('audioStatus')||document.getElementById('status'+current);
+    if(el) el.textContent='Tap the play button once more if audio did not start.';
+  });
+}
+function celebrate(){
+  const host=document.getElementById('fireworks');host.innerHTML='';
+  for(let i=0;i<36;i++){
+    const s=document.createElement('i');s.className='spark';
+    s.style.setProperty('--x',(8+Math.random()*84)+'%');
+    s.style.setProperty('--y',(8+Math.random()*55)+'%');
+    s.style.setProperty('--dx',(-80+Math.random()*160)+'px');
+    s.style.setProperty('--dy',(-80+Math.random()*160)+'px');
+    s.style.setProperty('--d',(Math.random()*1.8)+'s');host.appendChild(s);
+  }
+  setTimeout(()=>host.innerHTML='',5000);
+}
+function restart(){
+  audio.pause();stopLoveMusic();go(0);
+}
+audio.addEventListener('ended',()=>{
+  stopLoveMusic();
+  const el=document.getElementById('status'+current);if(el)el.textContent='♡';
+});
+audio.addEventListener('pause',()=>{
+  if(audio.ended || audio.currentTime===0) return;
+  stopLoveMusic();
+});
+</script></body></html>
